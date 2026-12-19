@@ -16,4 +16,5 @@ class Gorev:
 def ozet_goster(gorevler: List[Gorev]) -> str:
     toplam = len(gorevler)
     biten = sum(1 for g in gorevler if g.tamamlandi)
-    return f"Toplam gorev: {toplam} | Tamamlanan: {biten}"
+    oran = (biten / toplam * 100) if toplam else 0.0
+    return f"Toplam: {toplam} | Biten: {biten} | Tamamlanma: %{oran:.1f}"
